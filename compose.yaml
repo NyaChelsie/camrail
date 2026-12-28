@@ -1,0 +1,37 @@
+services:
+  db:                                   # base de donnees
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: camrail
+      POSTGRES_USER: camrail
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - donnees:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U camrail"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+  api:                                  # backend
+    build: ./camrail-api
+    image: lafleur2006/camrail-api:1.0
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/camrail
+      DB_USER: camrail
+      DB_PASSWORD: ${DB_PASSWORD}
+      DEMO_PASSWORD: ${DEMO_PASSWORD}
+      JAVA_TOOL_OPTIONS: -Xmx192m
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  front:                                # frontend
+    build: ./camrail-front
+    image: lafleur2006/camrail-front:1.0
+    ports:
+      - "127.0.0.1:8082:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+volumes:
+  donnees:
