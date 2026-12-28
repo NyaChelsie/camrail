@@ -1,27 +1,29 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Reseau } from './reseau';
 
 interface Profil { nom: string; email: string; role: string; }
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],
+  imports: [FormsModule, Reseau],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App {
   private http = inject(HttpClient);
   profil = signal<Profil | null>(null);   // utilisateur connecte
-  message = signal('');                   // message a afficher
-  inscription = signal(false);            // quel formulaire ?
+  page = signal('accueil');               // page affichee
+  message = signal('');
+  inscription = signal(false);
   nom = '';
   email = '';
   motDePasse = '';
 
   constructor() { this.charger(); }
 
-  // Demande au serveur qui est connecte
+  // Qui est connecte ?
   charger() {
     this.http.get<Profil>('/api/auth/moi').subscribe({
       next: (p) => this.profil.set(p),
@@ -29,17 +31,16 @@ export class App {
     });
   }
 
+  // Inscription ou connexion
   valider() {
     this.message.set('');
     const corps = { nom: this.nom, email: this.email, motDePasse: this.motDePasse };
     if (this.inscription()) {
-      // Creation de compte
       this.http.post('/api/auth/inscription', corps).subscribe({
-        next: () => { this.inscription.set(false); this.message.set('Compte cree, connectez-vous.'); },
-        error: () => this.message.set('Refuse : e-mail deja pris ou mot de passe trop court.'),
+        next: () => { this.inscription.set(false); this.message.set('Compte cr\u00e9\u00e9, connectez-vous.'); },
+        error: () => this.message.set('Refus\u00e9 : e-mail d\u00e9j\u00e0 pris ou mot de passe trop court.'),
       });
     } else {
-      // Connexion
       this.http.post<Profil>('/api/auth/connexion', corps).subscribe({
         next: (p) => { this.profil.set(p); this.motDePasse = ''; },
         error: () => this.message.set('E-mail ou mot de passe incorrect.'),
@@ -50,7 +51,8 @@ export class App {
   deconnecter() {
     this.http.post('/api/auth/deconnexion', {}).subscribe(() => {
       this.profil.set(null);
-      this.charger();   // recupere un nouveau jeton de securite
+      this.page.set('accueil');
+      this.charger();
     });
   }
 }

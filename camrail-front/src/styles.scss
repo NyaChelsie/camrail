@@ -1,1 +1,64 @@
-/* You can add global styles to this file, and also import other style files */
+/* Couleurs du projet */
+:root { --bleu: #1e1b4b; --orange: #f59e0b; --fond: #eef1f6; --gris: #6b7280; }
+body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: var(--fond); color: var(--bleu); }
+h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; margin-top: 0; }
+input, select { padding: .65rem .8rem; border: 1px solid #d8dce6; border-radius: 6px; background: white; }
+input:focus, select:focus { outline: 2px solid var(--orange); }
+button { padding: .65rem 1rem; border: none; border-radius: 6px; background: var(--orange);
+         font-weight: 600; cursor: pointer; }
+button:hover { filter: brightness(.93); }
+
+/* Carte de connexion */
+.carte { max-width: 360px; margin: 10vh auto; padding: 2rem; background: white; text-align: center;
+         border-top: 5px solid var(--orange); border-radius: 10px; box-shadow: 0 10px 30px #1e1b4b22; }
+.carte input, .carte button { width: 100%; box-sizing: border-box; margin: .3rem 0; }
+.carte .lien { background: none; text-decoration: underline; }
+
+/* Structure : menu a gauche, contenu a droite */
+.tableau { display: flex; min-height: 100vh; }
+aside { width: 220px; background: var(--bleu); color: white; padding: 1.2rem .8rem; }
+aside h2 { color: var(--orange); padding-left: .8rem; }
+aside button { display: block; width: 100%; margin: .2rem 0; text-align: left;
+               background: none; color: #c7c9e0; }
+aside button:hover, aside button.actif { background: #ffffff1a; color: white; }
+.droite { flex: 1; min-width: 0; }
+header { display: flex; justify-content: flex-end; gap: .8rem; align-items: center;
+         background: white; padding: .9rem 1.5rem; box-shadow: 0 1px 4px #0001; }
+section { padding: 1.5rem; }
+.badge { background: #fef3c7; color: #92400e; padding: .25rem .7rem; border-radius: 20px;
+         font-size: .8rem; font-weight: 700; }
+
+/* Cartes, formulaires et tableaux */
+.bloc { background: white; border-radius: 8px; padding: 1.3rem; margin-bottom: 1.2rem;
+        box-shadow: 0 2px 8px #1e1b4b0f; overflow-x: auto; }
+.rangee { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th { font-size: .75rem; text-transform: uppercase; color: var(--gris); }
+th, td { text-align: left; padding: .75rem .5rem; border-bottom: 1px solid #eef0f5; }
+tr:hover td { background: #fafbfd; }
+.danger { background: #fee2e2; color: #b91c1c; }
+.alerte { color: #b91c1c; font-weight: 600; }
+
+/* Telephone : menu en haut */
+@media (max-width: 700px) {
+  .tableau { flex-direction: column; }
+  aside { width: auto; }
+}
+
+/* THEME CHALEUREUX : remplace les couleurs precedentes */
+:root { --bleu: #1f4d45; --orange: #e0a12f; --fond: #fbf6ef; --terre: #c2562d; }
+body { color: #3b2a22; }
+h1, h2 { color: var(--bleu); }
+button { border-radius: 30px; }
+.bloc { border-radius: 18px; }
+/* Connexion : image a gauche, formulaire a droite */
+.accueil { display: flex; flex-wrap: wrap; min-height: 100vh; }
+.image { flex: 1 1 420px; min-height: 300px; background-size: cover; background-position: center; }
+.formulaire { flex: 1 1 340px; display: flex; align-items: center; justify-content: center; }
+.accueil .carte { margin: 2rem; border-top-color: var(--terre); border-radius: 22px; }
+/* Banniere et raccourcis */
+.banniere { height: 260px; border-radius: 22px; background-size: cover; background-position: center; }
+.raccourcis { display: flex; flex-wrap: wrap; gap: 1rem; }
+.raccourcis button { flex: 1 1 220px; text-align: left; background: white; padding: 1.3rem;
+                     border-radius: 18px; border-left: 6px solid var(--terre); }
+.image, .banniere { filter: sepia(.55) saturate(1.3) brightness(1.05); }

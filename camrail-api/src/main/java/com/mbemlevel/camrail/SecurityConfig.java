@@ -26,6 +26,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/sante", "/api/auth/inscription",
                                  "/api/auth/connexion", "/error").permitAll()
+                .requestMatchers("/api/circulation/**").hasRole("CIRCULATION")
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
             // 401 si on n'est pas connecte
@@ -60,3 +61,4 @@ public class SecurityConfig {
     @Bean
     SecurityContextRepository contexte() { return new HttpSessionSecurityContextRepository(); }
 }
+

@@ -1,25 +1,55 @@
-<main class="carte">
-  <h1>Camrail - Douala</h1>
-
-  <!-- Utilisateur connecte -->
-  @if (profil(); as p) {
-    <p>Bienvenue <strong>{{ p.nom }}</strong></p>
-    <p class="role">{{ p.role }}</p>
-    <button (click)="deconnecter()">Se d&eacute;connecter</button>
-  } @else {
-    <!-- Formulaire -->
-    <form (ngSubmit)="valider()">
-      @if (inscription()) {
-        <input name="nom" [(ngModel)]="nom" placeholder="Nom" required>
+@if (profil(); as p) {
+  <div class="tableau">
+    <aside>
+      <h2>Camrail</h2>
+      <button [class.actif]="page() === 'accueil'" (click)="page.set('accueil')">Accueil</button>
+      @if (p.role === 'CIRCULATION') {
+        <button [class.actif]="page() === 'reseau'" (click)="page.set('reseau')">Gares et lignes</button>
       }
-      <input name="email" type="email" [(ngModel)]="email" placeholder="E-mail" required>
-      <input name="motDePasse" type="password" [(ngModel)]="motDePasse"
-             placeholder="Mot de passe (8 minimum)" required>
-      <button type="submit">{{ inscription() ? 'Creer le compte' : 'Se connecter' }}</button>
-    </form>
-    <button class="lien" (click)="inscription.set(!inscription())">
-      {{ inscription() ? 'J\'ai un compte' : 'Creer un compte' }}
-    </button>
-  }
-  <p>{{ message() }}</p>
-</main>
+      <button (click)="deconnecter()">Se d&eacute;connecter</button>
+    </aside>
+    <div class="droite">
+      <header><span>{{ p.nom }}</span><span class="badge">{{ p.role }}</span></header>
+      <section>
+        @if (page() === 'reseau' && p.role === 'CIRCULATION') {
+          <app-reseau />
+        } @else {
+          <!-- Accueil -->
+          <div class="banniere" style="background-image: url('photo.jpg'), url('gare.svg')"></div>
+          <h1>Bonjour, ravi de vous revoir !</h1>
+          <p>Chaque train &agrave; l'heure, c'est une famille qui se retrouve.</p>
+          @if (p.role === 'CIRCULATION') {
+            <div class="raccourcis">
+              <button (click)="page.set('reseau')">
+                <strong>Gares et lignes</strong><br>Organiser le r&eacute;seau
+              </button>
+            </div>
+          }
+        }
+      </section>
+    </div>
+  </div>
+} @else {
+  <div class="accueil">
+    <div class="image" style="background-image: url('photo.jpg'), url('gare.svg')"></div>
+    <div class="formulaire">
+      <main class="carte">
+        <h1>Bienvenue &agrave; la gare</h1>
+        <p>Camrail Douala : bon voyage commence ici.</p>
+        <form (ngSubmit)="valider()">
+          @if (inscription()) {
+            <input name="nom" [(ngModel)]="nom" placeholder="Votre nom" required>
+          }
+          <input name="email" type="email" [(ngModel)]="email" placeholder="Votre e-mail" required>
+          <input name="motDePasse" type="password" [(ngModel)]="motDePasse"
+                 placeholder="Mot de passe (8 minimum)" required>
+          <button type="submit">{{ inscription() ? 'Valider mon compte' : 'Se connecter' }}</button>
+        </form>
+        <button class="lien" (click)="inscription.set(!inscription())">
+          {{ inscription() ? 'Retour' : 'Nouveau compte' }}
+        </button>
+        <p>{{ message() }}</p>
+      </main>
+    </div>
+  </div>
+}
