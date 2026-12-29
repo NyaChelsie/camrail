@@ -61,3 +61,22 @@ button { border-radius: 30px; }
 .raccourcis { display: flex; flex-wrap: wrap; gap: 1rem; }
 .raccourcis button { flex: 1 1 220px; text-align: left; background: white; padding: 1.3rem;
                      border-radius: 18px; border-left: 6px solid var(--terre); }
+
+/* VITRINE : page d'accueil et menu mobile */
+:root { color-scheme: only light; }
+.vitrine nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; }
+.hero { display: flex; align-items: flex-end; min-height: 65vh; margin: 0 1.5rem;
+        border-radius: 22px; background-size: cover; background-position: center bottom; }
+.hero > div { background: #1f4d45e6; color: white; padding: 1.2rem; margin: 1rem; border-radius: 18px; }
+.hero h1 { color: white; margin-top: 0; }
+.cartes { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1.5rem; }
+.cartes article { flex: 1 1 240px; margin: 0; }
+aside .burger { display: none; }
+@media (max-width: 700px) {
+  aside { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  aside h2 { width: auto; margin: 0; }
+  aside .burger { display: block; width: auto; background: var(--orange); color: #1e1b4b; }
+  aside .liens { display: none; width: 100%; }
+  aside .liens.ouvert { display: block; }
+  aside .liens button { width: 100%; }
+}

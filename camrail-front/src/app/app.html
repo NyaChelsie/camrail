@@ -2,44 +2,58 @@
   <div class="tableau">
     <aside>
       <h2>Camrail</h2>
-      <button [class.actif]="page() === 'accueil'" (click)="page.set('accueil')">Accueil</button>
-      @if (p.role === 'CIRCULATION') {
-        <button [class.actif]="page() === 'reseau'" (click)="page.set('reseau')">Gares et lignes</button>
-      }
-      @if (p.role === 'CIRCULATION') { <button [class.actif]="page() === 'materiel'" (click)="page.set('materiel')">Voies et mat&eacute;riel</button> }
-      @if (p.role === 'CIRCULATION') { <button [class.actif]="page() === 'planning'" (click)="page.set('planning')">Planning des trains</button> }
-      <button (click)="deconnecter()">Se d&eacute;connecter</button>
+      <button class="burger" (click)="menu.set(!menu())">Menu</button>
+      <div class="liens" [class.ouvert]="menu()" (click)="menu.set(false)">
+        <button [class.actif]="page() === 'accueil'" (click)="page.set('accueil')">Accueil</button>
+        @if (p.role === 'CIRCULATION') {
+          <button [class.actif]="page() === 'reseau'" (click)="page.set('reseau')">Gares et lignes</button>
+          <button [class.actif]="page() === 'materiel'" (click)="page.set('materiel')">Voies et mat&eacute;riel</button>
+          <button [class.actif]="page() === 'planning'" (click)="page.set('planning')">Planning des trains</button>
+        }
+        <button (click)="deconnecter()">Se d&eacute;connecter</button>
+      </div>
     </aside>
     <div class="droite">
       <header><span>{{ p.nom }}</span><span class="badge">{{ p.role }}</span></header>
       <section>
-        @if (page() === 'materiel' && p.role === 'CIRCULATION') { <app-materiel /> }
-        @else if (page() === 'planning' && p.role === 'CIRCULATION') { <app-planning /> }
-        @else if (page() === 'reseau' && p.role === 'CIRCULATION') {
+        @if (page() === 'reseau' && p.role === 'CIRCULATION') {
           <app-reseau />
+        } @else if (page() === 'materiel' && p.role === 'CIRCULATION') {
+          <app-materiel />
+        } @else if (page() === 'planning' && p.role === 'CIRCULATION') {
+          <app-planning />
         } @else {
-          <!-- Accueil -->
-          <div class="banniere" style="background-image: url('photo.jpg'), url('gare.svg')"></div>
+          <div class="banniere" style="background-image: url('accueil.jpg')"></div>
           <h1>Bonjour, ravi de vous revoir !</h1>
           <p>Chaque train &agrave; l'heure, c'est une famille qui se retrouve.</p>
-          @if (p.role === 'CIRCULATION') {
-            <div class="raccourcis">
-              <button (click)="page.set('reseau')">
-                <strong>Gares et lignes</strong><br>Organiser le r&eacute;seau
-              </button>
-            </div>
-          }
         }
       </section>
     </div>
   </div>
+} @else if (vitrine()) {
+  <div class="vitrine">
+    <nav>
+      <strong>Camrail Douala</strong>
+      <button (click)="ouvrir(false)">Se connecter</button>
+    </nav>
+    <div class="hero" style="background-image: url('accueil.jpg')">
+      <div>
+        <h1>Bienvenue &agrave; la gare de Douala</h1>
+        <p>Votre voyage commence ici.</p>
+        <button (click)="ouvrir(true)">Cr&eacute;er mon compte</button>
+      </div>
+    </div>
+    <div class="cartes">
+      <article class="bloc"><h2>Voyageurs</h2><p>Cr&eacute;ez votre compte en quelques instants.</p></article>
+      <article class="bloc"><h2>Personnel</h2><p>Connectez-vous &agrave; votre espace.</p></article>
+    </div>
+  </div>
 } @else {
   <div class="accueil">
-    <div class="image" style="background-image: url('photo.jpg'), url('gare.svg')"></div>
+    <div class="image" style="background-image: url('accueil.jpg')"></div>
     <div class="formulaire">
       <main class="carte">
-        <h1>Bienvenue &agrave; la gare</h1>
-        <p>Camrail Douala : bon voyage commence ici.</p>
+        <h1>{{ inscription() ? 'Nouveau compte' : 'Connexion' }}</h1>
         <form (ngSubmit)="valider()">
           @if (inscription()) {
             <input name="nom" [(ngModel)]="nom" placeholder="Votre nom" required>
@@ -47,15 +61,14 @@
           <input name="email" type="email" [(ngModel)]="email" placeholder="Votre e-mail" required>
           <input name="motDePasse" type="password" [(ngModel)]="motDePasse"
                  placeholder="Mot de passe (8 minimum)" required>
-          <button type="submit">{{ inscription() ? 'Valider mon compte' : 'Se connecter' }}</button>
+          <button type="submit">{{ inscription() ? 'Valider' : 'Se connecter' }}</button>
         </form>
         <button class="lien" (click)="inscription.set(!inscription())">
-          {{ inscription() ? 'Retour' : 'Nouveau compte' }}
+          {{ inscription() ? 'J\'ai un compte' : 'Nouveau compte' }}
         </button>
+        <button class="lien" (click)="vitrine.set(true)">Retour &agrave; l'accueil</button>
         <p>{{ message() }}</p>
       </main>
     </div>
   </div>
 }
-
-

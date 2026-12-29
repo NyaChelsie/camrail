@@ -16,7 +16,9 @@ interface Profil { nom: string; email: string; role: string; }
 export class App {
   private http = inject(HttpClient);
   profil = signal<Profil | null>(null);   // utilisateur connecte
-  page = signal('accueil');               // page affichee
+  page = signal('accueil');               // page du tableau de bord
+  vitrine = signal(true);                 // page d'accueil publique
+  menu = signal(false);                   // menu ouvert sur telephone
   message = signal('');
   inscription = signal(false);
   nom = '';
@@ -25,7 +27,6 @@ export class App {
 
   constructor() { this.charger(); }
 
-  // Qui est connecte ?
   charger() {
     this.http.get<Profil>('/api/auth/moi').subscribe({
       next: (p) => this.profil.set(p),
@@ -33,7 +34,13 @@ export class App {
     });
   }
 
-  // Inscription ou connexion
+  // Aller au formulaire : true = creer un compte
+  ouvrir(creation: boolean) {
+    this.inscription.set(creation);
+    this.message.set('');
+    this.vitrine.set(false);
+  }
+
   valider() {
     this.message.set('');
     const corps = { nom: this.nom, email: this.email, motDePasse: this.motDePasse };
@@ -54,9 +61,8 @@ export class App {
     this.http.post('/api/auth/deconnexion', {}).subscribe(() => {
       this.profil.set(null);
       this.page.set('accueil');
+      this.vitrine.set(true);
       this.charger();
     });
   }
 }
-
-
