@@ -25,7 +25,7 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.spa())   // protection adaptee a Angular
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/sante", "/api/auth/inscription",
-                                 "/api/auth/connexion", "/error").permitAll()
+                                 "/api/auth/connexion", "/error", "/api/v3/api-docs/**", "/api/swagger-ui/**").permitAll()
                 .requestMatchers("/api/circulation/**").hasRole("CIRCULATION")
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
@@ -61,4 +61,5 @@ public class SecurityConfig {
     @Bean
     SecurityContextRepository contexte() { return new HttpSessionSecurityContextRepository(); }
 }
+
 
