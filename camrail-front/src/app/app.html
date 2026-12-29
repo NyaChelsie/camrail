@@ -10,13 +10,15 @@
           <button [class.actif]="page() === 'materiel'" (click)="page.set('materiel')">Voies et mat&eacute;riel</button>
           <button [class.actif]="page() === 'planning'" (click)="page.set('planning')">Planning des trains</button>
         }
+        @if (p.role === 'VOYAGEUR') { <button (click)="page.set('voyager')">R&eacute;server un billet</button> }
         <button (click)="deconnecter()">Se d&eacute;connecter</button>
       </div>
     </aside>
     <div class="droite">
       <header><span>{{ p.nom }}</span><span class="badge">{{ p.role }}</span></header>
       <section>
-        @if (page() === 'reseau' && p.role === 'CIRCULATION') {
+        @if (page() === 'voyager' && p.role === 'VOYAGEUR') { <app-voyageur /> }
+        @else if (page() === 'reseau' && p.role === 'CIRCULATION') {
           <app-reseau />
         } @else if (page() === 'materiel' && p.role === 'CIRCULATION') {
           <app-materiel />
@@ -56,7 +58,7 @@
     <div class="cartes">
       <article class="bloc"><span>&#128221;</span><h2>1. Inscrivez-vous</h2><p>Votre nom, votre e-mail et un mot de passe.</p></article>
       <article class="bloc"><span>&#128273;</span><h2>2. Connectez-vous</h2><p>Retrouvez votre espace personnel.</p></article>
-      <article class="bloc"><span>&#127915;</span><h2>3. Voyagez</h2><p>La r&eacute;servation en ligne arrive bient&ocirc;t.</p></article>
+      <article class="bloc"><span>&#127915;</span><h2>3. Voyagez</h2><p>R&eacute;servez votre si&egrave;ge en ligne.</p></article>
     </div>
 
     <div class="equipe">
@@ -91,5 +93,7 @@
     </div>
   </div>
 }
+
+
 
 
