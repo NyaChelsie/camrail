@@ -6,12 +6,16 @@
       @if (p.role === 'CIRCULATION') {
         <button [class.actif]="page() === 'reseau'" (click)="page.set('reseau')">Gares et lignes</button>
       }
+      @if (p.role === 'CIRCULATION') { <button [class.actif]="page() === 'materiel'" (click)="page.set('materiel')">Voies et mat&eacute;riel</button> }
+      @if (p.role === 'CIRCULATION') { <button [class.actif]="page() === 'planning'" (click)="page.set('planning')">Planning des trains</button> }
       <button (click)="deconnecter()">Se d&eacute;connecter</button>
     </aside>
     <div class="droite">
       <header><span>{{ p.nom }}</span><span class="badge">{{ p.role }}</span></header>
       <section>
-        @if (page() === 'reseau' && p.role === 'CIRCULATION') {
+        @if (page() === 'materiel' && p.role === 'CIRCULATION') { <app-materiel /> }
+        @else if (page() === 'planning' && p.role === 'CIRCULATION') { <app-planning /> }
+        @else if (page() === 'reseau' && p.role === 'CIRCULATION') {
           <app-reseau />
         } @else {
           <!-- Accueil -->
@@ -53,3 +57,5 @@
     </div>
   </div>
 }
+
+

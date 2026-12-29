@@ -2,12 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Reseau } from './reseau';
+import { Materiel } from './materiel';
+import { Planning } from './planning';
 
 interface Profil { nom: string; email: string; role: string; }
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, Reseau],
+  imports: [FormsModule, Reseau, Materiel, Planning],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -56,3 +58,5 @@ export class App {
     });
   }
 }
+
+
