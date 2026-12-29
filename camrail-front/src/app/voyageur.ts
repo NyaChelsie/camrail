@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
+import { toDataURL } from 'qrcode';
 
 @Component({
   selector: 'app-voyageur',
@@ -32,6 +33,10 @@ import { Component, inject, signal } from '@angular/core';
       <div class="bloc">
         <strong>{{ b.depart }} &rarr; {{ b.arrivee }}</strong>
         <p>Train {{ b.numero }} - si&egrave;ge {{ b.siege }} - {{ b.heure | date:'dd/MM/yyyy HH:mm' }}</p>
+        @if (qr()[b.code]; as image) {
+          <p><img [src]="image" alt="Code QR du billet" width="180"></p>
+          <p><a [href]="image" [download]="'billet-' + b.siege + '.png'">T&eacute;l&eacute;charger le code QR</a></p>
+        }
         <small>{{ b.code }}</small>
       </div>
     } @empty {
@@ -43,6 +48,7 @@ export class Voyageur {
   private http = inject(HttpClient);
   voyages = signal<any[]>([]);
   billets = signal<any[]>([]);
+  qr = signal<Record<string, string>>({});
   choisi = signal(0);
   message = signal('');
   numeros = Array.from({ length: 40 }, (_, i) => i + 1);   // sieges 1 a 40
@@ -51,7 +57,12 @@ export class Voyageur {
 
   charger() {
     this.http.get<any[]>('/api/voyages').subscribe((d) => this.voyages.set(d));
-    this.http.get<any[]>('/api/billets/mes').subscribe((d) => this.billets.set(d));
+    this.http.get<any[]>('/api/billets/mes').subscribe((d) => {
+      this.billets.set(d);
+      for (const b of d) {
+        toDataURL(b.code).then((image) => this.qr.update((m) => ({ ...m, [b.code]: image })));
+      }
+    });
   }
 
   choisir(id: number) { this.choisi.set(id); }
@@ -64,3 +75,4 @@ export class Voyageur {
     });
   }
 }
+
