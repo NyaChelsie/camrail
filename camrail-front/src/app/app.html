@@ -2,7 +2,7 @@
   <div class="tableau">
     <aside>
       <h2>Camrail</h2>
-      <button class="burger" (click)="menu.set(!menu())">Menu</button>
+      <button class="burger" aria-label="Menu" (click)="menu.set(!menu())">{{ menu() ? '\u2715' : '\u2630' }}</button>
       <div class="liens" [class.ouvert]="menu()" (click)="menu.set(false)">
         <button [class.actif]="page() === 'accueil'" (click)="page.set('accueil')">Accueil</button>
         @if (p.role === 'CIRCULATION') {
@@ -26,6 +26,13 @@
           <div class="banniere" style="background-image: url('accueil.jpg')"></div>
           <h1>Bonjour, ravi de vous revoir !</h1>
           <p>Chaque train &agrave; l'heure, c'est une famille qui se retrouve.</p>
+          @if (p.role === 'CIRCULATION') {
+            <div class="raccourcis">
+              <button (click)="page.set('reseau')">&#128649; <strong>Gares et lignes</strong></button>
+              <button (click)="page.set('materiel')">&#128295; <strong>Voies et mat&eacute;riel</strong></button>
+              <button (click)="page.set('planning')">&#128197; <strong>Planning des trains</strong></button>
+            </div>
+          }
         }
       </section>
     </div>
@@ -84,4 +91,5 @@
     </div>
   </div>
 }
+
 
