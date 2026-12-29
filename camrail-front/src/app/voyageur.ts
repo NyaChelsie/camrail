@@ -38,9 +38,21 @@ import { toDataURL } from 'qrcode';
           <p><a [href]="image" [download]="'billet-' + b.siege + '.png'">T&eacute;l&eacute;charger le code QR</a></p>
         }
         <small>{{ b.code }}</small>
+        <p><button (click)="annuler(b)">Annuler ce billet</button></p>
       </div>
     } @empty {
       <p>Vous n'avez pas encore de billet.</p>
+    }
+
+    <h2>Mes remboursements</h2>
+    @for (r of remboursements(); track r.id) {
+      <div class="bloc">
+        <strong>{{ r.trajet }}</strong>
+        <p>Train {{ r.train }} - si&egrave;ge {{ r.siege }} - {{ r.montant }} FCFA</p>
+        <p>Statut : <strong>{{ libelles[r.statut] }}</strong></p>
+      </div>
+    } @empty {
+      <p>Aucune demande de remboursement.</p>
     }
   `,
 })
@@ -48,15 +60,22 @@ export class Voyageur {
   private http = inject(HttpClient);
   voyages = signal<any[]>([]);
   billets = signal<any[]>([]);
+  remboursements = signal<any[]>([]);
   qr = signal<Record<string, string>>({});
   choisi = signal(0);
   message = signal('');
-  numeros = Array.from({ length: 40 }, (_, i) => i + 1);   // sieges 1 a 40
+  numeros = Array.from({ length: 40 }, (_, i) => i + 1);
+  libelles: Record<string, string> = {
+    EN_ATTENTE: 'En attente',
+    ACCEPTEE: 'Accept\u00e9e',
+    REFUSEE: 'Refus\u00e9e',
+  };
 
   constructor() { this.charger(); }
 
   charger() {
     this.http.get<any[]>('/api/voyages').subscribe((d) => this.voyages.set(d));
+    this.http.get<any[]>('/api/remboursements/mes').subscribe((d) => this.remboursements.set(d));
     this.http.get<any[]>('/api/billets/mes').subscribe((d) => {
       this.billets.set(d);
       for (const b of d) {
@@ -74,5 +93,12 @@ export class Voyageur {
       error: () => { this.message.set('Ce si\u00e8ge n\'est plus disponible.'); this.charger(); },
     });
   }
-}
 
+  annuler(b: any) {
+    if (!confirm('Annuler le billet du si\u00e8ge ' + b.siege + ' ?')) return;
+    this.http.post('/api/billets/' + b.code + '/annuler', {}).subscribe({
+      next: () => { this.message.set('Billet annul\u00e9, demande envoy\u00e9e.'); this.charger(); },
+      error: () => { this.message.set('Annulation impossible.'); this.charger(); },
+    });
+  }
+}
