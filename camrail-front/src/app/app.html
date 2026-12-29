@@ -11,13 +11,15 @@
           <button [class.actif]="page() === 'planning'" (click)="page.set('planning')">Planning des trains</button>
         }
         @if (p.role === 'VOYAGEUR') { <button (click)="page.set('voyager')">R&eacute;server un billet</button> }
+        @if (p.role === 'ADMIN') { <button (click)="page.set('remboursements')">Remboursements</button> }
         <button (click)="deconnecter()">Se d&eacute;connecter</button>
       </div>
     </aside>
     <div class="droite">
       <header><span>{{ p.nom }}</span><span class="badge">{{ p.role }}</span></header>
       <section>
-        @if (page() === 'voyager' && p.role === 'VOYAGEUR') { <app-voyageur /> }
+        @if (page() === 'remboursements' && p.role === 'ADMIN') { <app-admin /> }
+        @else if (page() === 'voyager' && p.role === 'VOYAGEUR') { <app-voyageur /> }
         @else if (page() === 'reseau' && p.role === 'CIRCULATION') {
           <app-reseau />
         } @else if (page() === 'materiel' && p.role === 'CIRCULATION') {
@@ -93,6 +95,7 @@
     </div>
   </div>
 }
+
 
 
 

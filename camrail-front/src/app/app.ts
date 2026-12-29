@@ -5,12 +5,13 @@ import { Reseau } from './reseau';
 import { Materiel } from './materiel';
 import { Planning } from './planning';
 import { Voyageur } from './voyageur';
+import { Admin } from './admin';
 
 interface Profil { nom: string; email: string; role: string; }
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, Reseau, Materiel, Planning, Voyageur],
+  imports: [FormsModule, Reseau, Materiel, Planning, Voyageur, Admin],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -67,4 +68,5 @@ export class App {
     });
   }
 }
+
 
