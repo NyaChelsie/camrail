@@ -80,3 +80,18 @@ aside .burger { display: none; }
   aside .liens.ouvert { display: block; }
   aside .liens button { width: 100%; }
 }
+
+/* VITRINE2 : page d'accueil enrichie */
+.hero { position: relative; overflow: hidden; min-height: 75vh; align-items: center; }
+.hero::before { content: ""; position: absolute; inset: 0;
+                background: linear-gradient(90deg, #1f4d45ee, #1f4d4533); }
+.hero > div { position: relative; background: none; max-width: 520px; margin: 2rem; }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.15; }
+.hero p { font-size: 1.1rem; }
+.titre { text-align: center; margin: 2.5rem 1rem 0; font-size: 1.6rem; }
+.cartes article { text-align: center; }
+.cartes span { font-size: 2.5rem; }
+.equipe { margin: 1rem 1.5rem; padding: 2rem; text-align: center; border-radius: 22px;
+          background: #c2562d; color: white; }
+.equipe h2 { color: white; }
+.vitrine footer { text-align: center; padding: 1.5rem; font-size: .85rem; color: #6b7280; }

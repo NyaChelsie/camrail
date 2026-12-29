@@ -33,20 +33,32 @@
 } @else if (vitrine()) {
   <div class="vitrine">
     <nav>
-      <strong>Camrail Douala</strong>
+      <strong>&#128646; Camrail Douala</strong>
       <button (click)="ouvrir(false)">Se connecter</button>
     </nav>
+
     <div class="hero" style="background-image: url('accueil.jpg')">
       <div>
-        <h1>Bienvenue &agrave; la gare de Douala</h1>
-        <p>Votre voyage commence ici.</p>
+        <h1>Chaque voyage commence par un sourire</h1>
+        <p>La gare de Douala vous accueille, que vous partiez au travail ou retrouver les v&ocirc;tres.</p>
         <button (click)="ouvrir(true)">Cr&eacute;er mon compte</button>
       </div>
     </div>
+
+    <h2 class="titre">Comment commencer ?</h2>
     <div class="cartes">
-      <article class="bloc"><h2>Voyageurs</h2><p>Cr&eacute;ez votre compte en quelques instants.</p></article>
-      <article class="bloc"><h2>Personnel</h2><p>Connectez-vous &agrave; votre espace.</p></article>
+      <article class="bloc"><span>&#128221;</span><h2>1. Inscrivez-vous</h2><p>Votre nom, votre e-mail et un mot de passe.</p></article>
+      <article class="bloc"><span>&#128273;</span><h2>2. Connectez-vous</h2><p>Retrouvez votre espace personnel.</p></article>
+      <article class="bloc"><span>&#127915;</span><h2>3. Voyagez</h2><p>La r&eacute;servation en ligne arrive bient&ocirc;t.</p></article>
     </div>
+
+    <div class="equipe">
+      <h2>Vous travaillez &agrave; la gare ?</h2>
+      <p>Des femmes et des hommes veillent chaque jour sur les trains. Cet espace est le leur.</p>
+      <button (click)="ouvrir(false)">Espace personnel</button>
+    </div>
+
+    <footer>Camrail Douala - projet Mbemlevel - Photo : Denisse Leon, Unsplash</footer>
   </div>
 } @else {
   <div class="accueil">
@@ -72,3 +84,4 @@
     </div>
   </div>
 }
+
